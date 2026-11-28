@@ -23,7 +23,27 @@ function renderEvent(e){
   if(e.contact){const p=el('p','fine','Organizer contact: ');const a=el('a','',e.contact);a.href='mailto:'+e.contact;p.append(a);detail.append(p);}
   if(e.sourceNote)detail.append(el('p','fine',e.sourceNote));card.append(detail);return card;
 }
-function renderProgram(p){const article=el('article','program');if(p.sample)article.append(sampleTag());article.append(el('div','program-type',p.type),el('h2','',p.name),el('p','',p.location),el('p','',p.description));const dl=el('dl');[['Ages',p.ages],['Level',p.level],['Schedule',p.schedule],['Cost',p.cost]].forEach(([k,v])=>{const row=el('div');row.append(el('dt','',k),el('dd','',v));dl.append(row);});article.append(dl);return article;}
+function renderProgram(p){
+  const card=el('details','event program-event');
+  if(p.id)card.id=p.id;
+  const summary=el('summary');
+  const type=el('span','datebox program-typebox',p.type);
+  const content=el('span');
+  if(p.sample)content.append(sampleTag());
+  content.append(el('span','event-title',p.name),el('span','event-meta',p.location),el('span','event-description',p.blurb||p.description));
+  const chevron=el('span','chevron');chevron.setAttribute('aria-hidden','true');
+  summary.append(type,content,chevron);card.append(summary);
+  const detail=el('div','event-detail');
+  if(p.sample)detail.append(el('p','notice','TEST CONTENT: this program and all its details are fictional. Do not rely on this listing.'));
+  const facts=el('dl','facts');
+  [['Program type',p.type],['Ages',p.ages],['Skill level',p.level],['Schedule',p.schedule],['Cost',p.cost],['Location',p.location]].filter(([,value])=>value).forEach(([key,value])=>{const f=el('div','fact');f.append(el('dt','',key),el('dd','',value));facts.append(f);});
+  detail.append(facts);
+  if(p.blurb&&p.description&&p.description!==p.blurb)detail.append(el('h3','','About the program'),el('p','',p.description));
+  if(p.address)detail.append(el('h3','','Location'),el('p','',p.address));
+  if(p.note)detail.append(el('p','notice',p.note));
+  if(p.links?.length){const actions=el('div','actions');p.links.forEach((link,i)=>{const a=el('a',i===0?'button':'',link.label+' ↗');a.href=link.url;actions.append(a);});detail.append(actions);}
+  card.append(detail);return card;
+}
 const today=localToday();
 const page=document.body.dataset.page;
 const list=document.querySelector('[data-event-list]');
