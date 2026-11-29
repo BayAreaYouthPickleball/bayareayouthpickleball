@@ -55,5 +55,19 @@ const PROGRAMS = [
     links: [{label:'Youth schedule & registration',url:'https://widgets.courtreserve.com/Online/Public/EmbedCode/17859/106647'},{label:'Club pickleball programs',url:'https://www.bodykineticssportsclub.com/pickleball'}],
     contact: 'hello@bodykineticssportsclub.com',
     sourceNote: 'Official club website and its Youth Pickleball calendar reviewed November 28, 2026.'
+  },
+  {
+    id: 'paragon-jr-pickleball',
+    name: 'Paragon Jr. Pickleball', type: 'Classes',
+    location: 'Paragon Pickleball · Lafayette & Orinda, CA',
+    blurb: 'Weekly after-school pickleball classes for juniors in the East Bay, with groups ranging from beginner through competitive players.',
+    ages: 'Junior players — confirm age groups with Paragon',
+    level: 'Beginner through competitive',
+    schedule: 'Weekly after-school classes by season; see the class page for current days and times',
+    cost: 'See the class page for current pricing',
+    description: 'Paragon Pickleball runs seasonal weekly classes for juniors at courts in Lafayette and Orinda, grouped by skill level from new players to competitive juniors. Paragon also offers holiday camps for newer players and hosts the Paragon Junior Open tournament.',
+    note: 'Class dates, locations, age groups and prices change each season. Check the Paragon class page for the current schedule before registering.',
+    links: [{label:'Classes & registration',url:'https://paragonpickleball.com/programs/classes'},{label:'Paragon Pickleball',url:'https://paragonpickleball.com/'}],
+    sourceNote: 'Paragon Pickleball program information reviewed November 29, 2026.'
   }
 ];
