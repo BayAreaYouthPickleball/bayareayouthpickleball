@@ -1,17 +1,20 @@
 'use strict';
 // Native <details> provides keyboard-accessible expand/collapse without custom controls.
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;};
-const localToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const localToday=(now=new Date())=>{
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const part=type=>parts.find(p=>p.type===type).value;
+  return `${part('year')}-${part('month')}-${part('day')}`;
+};
 const dateOf=s=>new Date(s+'T12:00:00');
 const fullDate=s=>dateOf(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-const sampleTag=()=>el('span','test-tag','Sample / filler — not real');
 function renderEvent(e){
   const card=el('details','event');card.id=e.id;
   const summary=el('summary');const date=el('span','datebox');const dt=dateOf(e.date);
   date.append(el('span','month',dt.toLocaleDateString('en-US',{month:'short'})),el('span','day',String(dt.getDate())),el('span','year',String(dt.getFullYear())));date.setAttribute('aria-hidden','true');
-  const content=el('span');if(e.sample)content.append(sampleTag());content.append(el('span','event-title',e.name),el('span','event-meta',fullDate(e.date)+' · '+e.location),el('span','event-description',e.blurb));
+  const content=el('span');content.append(el('span','event-title',e.name),el('span','event-meta',fullDate(e.date)+' · '+e.location),el('span','event-description',e.blurb));
   const chevron=el('span','chevron');chevron.setAttribute('aria-hidden','true');summary.append(date,content,chevron);card.append(summary);
-  const detail=el('div','event-detail');if(e.sample)detail.append(el('p','notice','TEST CONTENT: this listing and every detail below are fictional. Do not rely on it or attempt to register.'));
+  const detail=el('div','event-detail');
   if(e.prize){const prize=el('div','prize');prize.append(el('strong','',e.prize.amount),el('p','',e.prize.note));detail.append(prize);}
   if(e.facts?.length){const facts=el('dl','facts');e.facts.forEach(([key,value])=>{const f=el('div','fact');f.append(el('dt','',key),el('dd','',value));facts.append(f);});detail.append(facts);}
   detail.append(el('h3','',e.winners?'Event recap':'About the youth event'),el('p','',e.description));
@@ -29,12 +32,10 @@ function renderProgram(p){
   const summary=el('summary');
   const type=el('span','datebox program-typebox',p.type);
   const content=el('span');
-  if(p.sample)content.append(sampleTag());
   content.append(el('span','event-title',p.name),el('span','event-meta',p.location),el('span','event-description',p.blurb||p.description));
   const chevron=el('span','chevron');chevron.setAttribute('aria-hidden','true');
   summary.append(type,content,chevron);card.append(summary);
   const detail=el('div','event-detail');
-  if(p.sample)detail.append(el('p','notice','TEST CONTENT: this program and all its details are fictional. Do not rely on this listing.'));
   const facts=el('dl','facts');
   [['Program type',p.type],['Ages',p.ages],['Skill level',p.level],['Schedule',p.schedule],['Cost',p.cost],['Location',p.location]].filter(([,value])=>value).forEach(([key,value])=>{const f=el('div','fact');f.append(el('dt','',key),el('dd','',value));facts.append(f);});
   detail.append(facts);
@@ -44,8 +45,53 @@ function renderProgram(p){
   if(p.links?.length){const actions=el('div','actions');p.links.forEach((link,i)=>{const a=el('a',i===0?'button':'',link.label+' ↗');a.href=link.url;actions.append(a);});detail.append(actions);}
   card.append(detail);return card;
 }
-const today=localToday();
 const page=document.body.dataset.page;
 const list=document.querySelector('[data-event-list]');
-if(list){let events=[];if(page==='home')events=EVENTS.filter(e=>e.featured&&e.date>=today);if(page==='upcoming')events=EVENTS.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));if(page==='past')events=EVENTS.filter(e=>e.date<today).sort((a,b)=>b.date.localeCompare(a.date));if(events.length)events.forEach(e=>list.append(renderEvent(e)));else list.append(el('p','empty',page==='home'?'No featured event right now. See Upcoming Events for more opportunities.':'No events to show yet.'));}
-const programs=document.querySelector('[data-program-list]');if(programs)PROGRAMS.forEach(p=>programs.append(renderProgram(p)));
+let renderedDate;
+
+function refreshEvents(){
+  const today=localToday();
+  if(today===renderedDate)return;
+  renderedDate=today;
+  // An event stays upcoming for its entire date in the Bay Area.
+  const upcoming=EVENTS.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  const past=EVENTS.filter(e=>e.date<today).sort((a,b)=>b.date.localeCompare(a.date));
+  document.querySelectorAll('[data-past-events]').forEach(link=>{
+    if(past.length){
+      link.setAttribute('href','past-events.html');
+      ['aria-disabled','tabindex','title'].forEach(attr=>link.removeAttribute(attr));
+      if(page==='past')link.setAttribute('aria-current','page');
+    }else{
+      link.removeAttribute('href');
+      link.removeAttribute('aria-current');
+      link.setAttribute('aria-disabled','true');
+      link.setAttribute('tabindex','-1');
+      link.setAttribute('title','Available after the first event has taken place');
+    }
+  });
+  if(list){
+    const events=page==='home'?upcoming.filter(e=>e.featured):page==='past'?past:upcoming;
+    const expanded=new Set(Array.from(list.querySelectorAll('details[open]'),card=>card.id));
+    list.replaceChildren();
+    if(events.length){
+      events.forEach(event=>{
+        const card=renderEvent(event);
+        card.open=expanded.has(event.id);
+        list.append(card);
+      });
+    }else{
+      const message=page==='home'?'No featured event right now. See Upcoming Events for more opportunities.':page==='past'?'No past events yet. Events will appear here after they take place.':'No upcoming events are listed right now.';
+      list.append(el('p','empty',message));
+    }
+  }
+}
+refreshEvents();
+// Refresh a page left open overnight, or restored after the browser was asleep.
+setInterval(refreshEvents,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshEvents();});
+window.addEventListener('pageshow',refreshEvents);
+const programs=document.querySelector('[data-program-list]');
+if(programs){
+  if(PROGRAMS.length)PROGRAMS.forEach(p=>programs.append(renderProgram(p)));
+  else programs.append(el('p','empty','No youth programs are listed yet.'));
+}
