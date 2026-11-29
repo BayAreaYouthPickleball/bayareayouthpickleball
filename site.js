@@ -8,11 +8,15 @@ const localToday=(now=new Date())=>{
 };
 const dateOf=s=>new Date(s+'T12:00:00');
 const fullDate=s=>dateOf(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const eventEnd=e=>e.endDate||e.date;
+const eventDate=e=>e.endDate&&e.endDate!==e.date?new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric'}).formatRange(dateOf(e.date),dateOf(e.endDate)):fullDate(e.date);
 function renderEvent(e){
   const card=el('details','event');card.id=e.id;
   const summary=el('summary');const date=el('span','datebox');const dt=dateOf(e.date);
-  date.append(el('span','month',dt.toLocaleDateString('en-US',{month:'short'})),el('span','day',String(dt.getDate())),el('span','year',String(dt.getFullYear())));date.setAttribute('aria-hidden','true');
-  const content=el('span');content.append(el('span','event-title',e.name),el('span','event-meta',fullDate(e.date)+' · '+e.location),el('span','event-description',e.blurb));
+  const sameMonthRange=e.endDate&&e.endDate!==e.date&&e.date.slice(0,7)===e.endDate.slice(0,7);
+  const day=sameMonthRange?dt.getDate()+'–'+dateOf(e.endDate).getDate():String(dt.getDate());
+  date.append(el('span','month',dt.toLocaleDateString('en-US',{month:'short'})),el('span',sameMonthRange?'day day-range':'day',day),el('span','year',String(dt.getFullYear())));date.setAttribute('aria-hidden','true');
+  const content=el('span');content.append(el('span','event-title',e.name),el('span','event-meta',eventDate(e)+' · '+e.location),el('span','event-description',e.blurb));
   const chevron=el('span','chevron');chevron.setAttribute('aria-hidden','true');summary.append(date,content,chevron);card.append(summary);
   const detail=el('div','event-detail');
   if(e.prize){const prize=el('div','prize');prize.append(el('strong','',e.prize.amount),el('p','',e.prize.note));detail.append(prize);}
@@ -43,6 +47,8 @@ function renderProgram(p){
   if(p.address)detail.append(el('h3','','Location'),el('p','',p.address));
   if(p.note)detail.append(el('p','notice',p.note));
   if(p.links?.length){const actions=el('div','actions');p.links.forEach((link,i)=>{const a=el('a',i===0?'button':'',link.label+' ↗');a.href=link.url;actions.append(a);});detail.append(actions);}
+  if(p.contact){const contact=el('p','fine','Program contact: ');const a=el('a','',p.contact);a.href='mailto:'+p.contact;contact.append(a);detail.append(contact);}
+  if(p.sourceNote)detail.append(el('p','fine',p.sourceNote));
   card.append(detail);return card;
 }
 const page=document.body.dataset.page;
@@ -53,9 +59,9 @@ function refreshEvents(){
   const today=localToday();
   if(today===renderedDate)return;
   renderedDate=today;
-  // An event stays upcoming for its entire date in the Bay Area.
-  const upcoming=EVENTS.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
-  const past=EVENTS.filter(e=>e.date<today).sort((a,b)=>b.date.localeCompare(a.date));
+  // Keep an event upcoming through its final date in the Bay Area.
+  const upcoming=EVENTS.filter(e=>eventEnd(e)>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  const past=EVENTS.filter(e=>eventEnd(e)<today).sort((a,b)=>eventEnd(b).localeCompare(eventEnd(a)));
   document.querySelectorAll('[data-past-events]').forEach(link=>{
     if(past.length){
       link.setAttribute('href','past-events.html');

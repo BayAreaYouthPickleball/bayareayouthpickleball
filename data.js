@@ -11,6 +11,49 @@ const EVENTS = [
     note: 'The tournament overview lists 4.2+ DUPR for juniors; the junior division page lists 3.8+. Confirm the actual rating requirement, registration fee, start time and prize details before entering. Divisions with insufficient entries may be merged or cancelled.',
     links: [{label:'Tournament & registration',url:'https://www.courtcut.com/clubs/dropshotplay/tournaments/22a4023d-ace4-4fe7-bfee-4b6081f439dc'},{label:'Junior division',url:'https://www.courtcut.com/clubs/dropshotplay/tournaments/22a4023d-ace4-4fe7-bfee-4b6081f439dc/divisions/f268b202-b470-41eb-9b38-9aa20964080c'}],
     contact:'support@dropshotplay.com', sourceNote:'Shared by Bay Area Youth Pickleball, not organized by us. Official CourtCut listing reviewed November 28, 2026.'
+  },
+  {
+    id: 'ppa-sacramento-open-2027',
+    name: 'PPA Sacramento Open', date: '2027-04-05', endDate: '2027-04-11',
+    location: 'Life Time Arden · Sacramento, CA',
+    blurb: 'Junior PPA competition during a week of professional and amateur pickleball, with entry based on junior ranking points.',
+    facts: [['Tournament dates','April 5–11, 2027'],['Youth competition','Junior PPA events'],['Junior registration deadline','March 29, 2027'],['Entry selection','Junior PPA ranking points'],['Format','Depends on division size'],['Venue','Life Time Arden']],
+    description: 'The Sacramento Open brings junior, amateur and professional competition to Life Time Arden. The PPA event page currently lists amateur and junior play on April 5. Junior event selections take place after the March 29 registration deadline, with confirmation sent by email. Divisions with eight or more teams or singles players use double elimination; smaller fields use round-robin formats.',
+    address: '1220 Arden Hills Lane, Sacramento, CA 95864',
+    note: 'Check the registration page for your junior division’s age eligibility, competition date, start time and total entry fee. The junior selection deadline is earlier than the general tournament registration deadline. Small divisions may be combined or cancelled.',
+    links: [{label:'Event details',url:'https://www.ppatour.com/events/2027/sacramento-open/'},{label:'Divisions & registration',url:'https://pickleballtournaments.com/tournaments/ppa-tour-sacramento-open-2/events'}],
+    sourceNote: 'Shared by Bay Area Youth Pickleball. Official PPA Tour and tournament registration pages reviewed November 28, 2026.'
   }
 ];
-const PROGRAMS = [];
+const PROGRAMS = [
+  {
+    id: 'hub-silicon-valley-junior-academy',
+    name: 'The HUB Elite Junior Academy', type: 'Academy',
+    location: 'The HUB Silicon Valley · Campbell, CA',
+    blurb: 'Coached training for junior players at every level, with skill-based groups and opportunities for league, tournament and practice play.',
+    ages: 'Junior players — confirm age eligibility with the academy',
+    level: 'All levels, from newer players to advanced juniors',
+    schedule: 'Training 2–3 days per week; contact the academy for session times',
+    cost: 'Contact the academy for current tuition',
+    description: 'Players train with pro-level coaches in groups matched to their skills. The academy combines technique, strategy, movement and match play with junior leagues, organized open play, tournaments and monthly practice games. It also offers training for advanced players pursuing higher-level competition.',
+    address: '600 E. Hamilton Avenue, Suite 150, Campbell, CA 95008',
+    links: [{label:'Academy details',url:'https://thehubpickleball.com/locations/silicon-valley/junior-academy'},{label:'Registration form',url:'https://docs.google.com/forms/d/e/1FAIpQLSeuNfGYnsfnE8V_-jEiFztPKCo7cD0qBQVMxzPT1q6QxBzEqg/viewform'}],
+    contact: 'sv@thehubpickleball.com',
+    sourceNote: 'Official academy page reviewed November 28, 2026.'
+  },
+  {
+    id: 'body-kinetics-youth-pickleball',
+    name: 'Body Kinetics Youth Pickleball', type: 'Clinics & play',
+    location: 'Body Kinetics Sports Club · San Rafael, CA',
+    blurb: 'Middle-school pickleball clinics and dedicated open-play sessions for middle- and high-school players at an indoor sports club.',
+    ages: 'Middle- and high-school students',
+    schedule: 'See the current youth calendar for dates and times',
+    cost: 'Middle-school open play: $10; high-school open play: free; listed 3-session clinics: $200',
+    description: 'The youth calendar includes middle-school open play, high-school open play and three-session middle-school clinics led by Michael Moon. The club has seven indoor pro-cushion pickleball courts. Choose a session in the youth calendar to see its details and register.',
+    address: '1801 4th Street, San Rafael, CA 94901',
+    note: 'Prices reflect the currently listed sessions. Check the live youth calendar for current fees, eligibility and availability.',
+    links: [{label:'Youth schedule & registration',url:'https://widgets.courtreserve.com/Online/Public/EmbedCode/17859/106647'},{label:'Club pickleball programs',url:'https://www.bodykineticssportsclub.com/pickleball'}],
+    contact: 'hello@bodykineticssportsclub.com',
+    sourceNote: 'Official club website and its Youth Pickleball calendar reviewed November 28, 2026.'
+  }
+];
