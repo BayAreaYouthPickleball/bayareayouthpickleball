@@ -55,5 +55,20 @@ const PROGRAMS = [
     links: [{label:'Youth schedule & registration',url:'https://widgets.courtreserve.com/Online/Public/EmbedCode/17859/106647'},{label:'Club pickleball programs',url:'https://www.bodykineticssportsclub.com/pickleball'}],
     contact: 'hello@bodykineticssportsclub.com',
     sourceNote: 'Official club website and its Youth Pickleball calendar reviewed November 28, 2026.'
+  },
+  {
+    id: 'paragon-jr-pickleball',
+    name: 'Paragon Jr. Pickleball', type: 'Classes & camp',
+    location: 'Lafayette (classes) & Orinda (camp), CA',
+    blurb: 'Weekly after-school classes for ages 7–13 in Lafayette, plus a spring-break morning camp in Orinda for ages 6–12.',
+    ages: 'Jr. Picklers classes: 7–13 · Jr. Pickleball Camp: 6–12',
+    schedule: 'Classes: Tuesdays or Thursdays, 3:30–4:45 PM, in multi-week sessions through May 27, 2027 · Camp: April 5–9, 2027, 9 AM–12 PM',
+    cost: 'Classes: $179–$249 per session, depending on length · Camp: $285',
+    description: 'Jr. Picklers is weekly after-school pickleball taught by the Paragon coaching team, covering rules, scoring, all the shots, games and match play. Choose a Tuesday or Thursday class in one of the multi-week sessions. The Jr. Pickleball Camp at Orinda’s Community Park Courts runs five weekday mornings with rules and strategy, singles and doubles scoring, essential shots, drills and match play tailored to age and level. Campers should bring a paddle if they have one (loaners are available), plus water, a hat, sunscreen and court shoes.',
+    address: 'Classes: Lafayette Community Center, 500 Saint Marys Road, Lafayette, CA 94549 · Camp: Community Park Courts, 28 Orinda Way, Orinda, CA 94563',
+    note: 'Registration and payment are handled by Lafayette Recreation (classes) and Orinda Parks & Rec (camp). Registration for January–May classes opens December 6, and camp registration opens December 7. The current fall Tuesday class is full. Check the Paragon class page for availability.',
+    links: [{label:'Classes, camp & registration',url:'https://www.paragonpickleball.com/programs/classes'},{label:'Paragon Pickleball',url:'https://www.paragonpickleball.com/'}],
+    contact: 'paragonpickleball@gmail.com',
+    sourceNote: 'Official Paragon Pickleball class page reviewed November 29, 2026.'
   }
 ];
