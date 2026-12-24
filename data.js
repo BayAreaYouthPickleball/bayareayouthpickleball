@@ -13,6 +13,19 @@ const EVENTS = [
     contact:'support@dropshotplay.com', sourceNote:'Shared by Bay Area Youth Pickleball, not organized by us. Official CourtCut listing reviewed November 28, 2026.'
   },
   {
+    id: 'njp-bay-area-regional-2027',
+    name: 'NJP Bay Area Regional', date: '2027-02-12', endDate: '2027-02-15',
+    location: 'CenterLine 33 · Rohnert Park, CA',
+    blurb: 'A four-day juniors-only National Junior Pickleball tournament for ages 8–18, with social play, singles, doubles and team day in divisions by age and DUPR.',
+    facts: [['Ages','8–18 (juniors only)'],['Divisions','By age and DUPR rating'],['Registration closes','February 7, 2027'],['Full weekend','$269 through Jan 10; $299 after'],['Single events','$89 each through Jan 10; $99 after'],['Refund deadline','January 24, 2027']],
+    prize: {amount:'Moneyball cash prizes', note:'Moneyball singles and doubles for DUPR 4.0–5.5 pay Gold only. $30 of every entry goes to the purse; 8 singles entries pay $240 and 8 doubles teams pay $480 per team. Divisions with fewer than 5 entries play for medals only, with $25 per event refunded.'},
+    description: 'The second stop of the 2027 NJP Tour. Friday, February 12 is social play (5–7 PM, check-in 4:15 PM), Saturday is singles, Sunday is co-ed doubles, and Monday, February 15 is team day for four-player teams (8 AM–4 PM). Every event is round robin pool play followed by playoffs, with referees throughout and on all semifinals and finals; singles and doubles results are reported to DUPR. Players can register without a partner and find one at social play or on singles day. Every player gets an event T-shirt and sponsor swag. NJP also runs a three-day camp at the same venue on February 10–12, right before the tournament.',
+    address: '555 Rohnert Park Expressway, Rohnert Park, CA 94928',
+    note: 'Every player needs a free DUPR account; accounts for players under 13 need extra verification from DUPR, so start early. Age divisions are based on age on singles day (February 13), and final divisions depend on registration numbers. Checkout adds a $5 service fee and 3% processing. Withdrawals by January 24 are refunded minus withdrawal fees; no refunds after that. Space is limited.',
+    links: [{label:'Register on PBrally',url:'https://pbrally.com/tournaments/njp-bayarea-2-27'},{label:'Event details',url:'https://nationaljuniorpickleball.com/event/njp-bay-area-0227/'},{label:'Bay Area camp (Feb 10–12)',url:'https://nationaljuniorpickleball.com/event/njp-camp-bay-area/'}],
+    sourceNote: 'Shared by Bay Area Youth Pickleball, not organized by us. Official National Junior Pickleball event page reviewed December 24, 2026.'
+  },
+  {
     id: 'ppa-sacramento-open-2027',
     name: 'PPA Sacramento Open', date: '2027-04-05', endDate: '2027-04-11',
     location: 'Life Time Arden · Sacramento, CA',
