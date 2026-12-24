@@ -76,7 +76,8 @@ function refreshEvents(){
     }
   });
   if(list){
-    const events=page==='home'?upcoming.filter(e=>e.featured):page==='past'?past:upcoming;
+    // featuredFrom (optional) delays an event's homepage feature until that Pacific date.
+    const events=page==='home'?upcoming.filter(e=>e.featured&&(!e.featuredFrom||today>=e.featuredFrom)):page==='past'?past:upcoming;
     const expanded=new Set(Array.from(list.querySelectorAll('details[open]'),card=>card.id));
     list.replaceChildren();
     if(events.length){

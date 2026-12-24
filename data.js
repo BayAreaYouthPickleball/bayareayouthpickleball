@@ -26,7 +26,7 @@ const EVENTS = [
     sourceNote: 'Shared by Bay Area Youth Pickleball, not organized by us. Official National Junior Pickleball event page reviewed December 24, 2026.'
   },
   {
-    id: 'ppa-sacramento-open-2027',
+    id: 'ppa-sacramento-open-2027', featured: true, featuredFrom: '2027-02-16',
     name: 'PPA Sacramento Open', date: '2027-04-05', endDate: '2027-04-11',
     location: 'Life Time Arden · Sacramento, CA',
     blurb: 'Junior PPA competition during a week of professional and amateur pickleball, with entry based on junior ranking points.',
