@@ -1,7 +1,7 @@
 // EDIT THIS FILE to update events and youth programs. Dates are ISO YYYY-MM-DD.
 const EVENTS = [
   {
-    id: 'drop-shot-norcal-open', featured: true,
+    id: 'drop-shot-norcal-open',
     name: 'Drop Shot NorCal Open', date: '2027-01-23', location: 'CenterLine 33 · Rohnert Park, CA',
     blurb: 'A competitive coed doubles bracket for players 18 and under, with up to $1,500 in cash prizes depending on participation.',
     facts: [['Youth division','Coed junior doubles'],['Ages','18 and under'],['Registration closes','January 21, 2027'],['Rating','Confirm with organizer'],['Guaranteed games','4 per team'],['Venue','CenterLine 33']],
@@ -13,7 +13,7 @@ const EVENTS = [
     contact:'support@dropshotplay.com', sourceNote:'Shared by Bay Area Youth Pickleball, not organized by us. Official CourtCut listing reviewed November 28, 2026.'
   },
   {
-    id: 'njp-bay-area-regional-2027',
+    id: 'njp-bay-area-regional-2027', featured: true,
     name: 'NJP Bay Area Regional', date: '2027-02-12', endDate: '2027-02-15',
     location: 'CenterLine 33 · Rohnert Park, CA',
     blurb: 'A four-day juniors-only National Junior Pickleball tournament for ages 8–18, with social play, singles, doubles and team day in divisions by age and DUPR.',
