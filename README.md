@@ -17,6 +17,8 @@ The Drop Shot tournament information is based on the official CourtCut listings 
 
 The Sacramento Open dates and junior selection details come from the official PPA Tour event page and its linked tournament registration page. The listing covers April 5–11, 2027, and moves to Past Events on April 12. Confirm the division schedule through registration.
 
+The NJP Bay Area Regional details come from the official National Junior Pickleball event page, reviewed December 24, 2026. The listing covers February 12–15, 2027, and moves to Past Events on February 16.
+
 HUB details come from its Silicon Valley academy page. Body Kinetics details come from its pickleball page and embedded Youth Pickleball CourtReserve calendar. Program fees and schedules can change; source links and review dates are included on the cards.
 
 ## Local preview
